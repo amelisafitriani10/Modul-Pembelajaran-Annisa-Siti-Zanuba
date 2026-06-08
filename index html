@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Pembelajaran - Siklus Air dan Dampaknya Bagi Kehidupan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter & Quicksand -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .brand-font {
+            font-family: 'Quicksand', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- NAVBAR (Sesuai Gambar Referensi) -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="bg-sky-600 text-white p-2 rounded-lg flex items-center justify-center">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                </div>
+                <span class="brand-font font-bold text-lg text-slate-800">Pengembang Media</span>
+            </div>
+            <nav class="flex space-x-6 text-sm font-medium text-slate-600">
+                <button onclick="switchTab('home')" id="nav-home" class="hover:text-sky-600 transition-colors py-1 border-b-2 border-sky-600 text-sky-600">Home</button>
+                <button onclick="switchTab('materi')" id="nav-materi" class="hover:text-sky-600 transition-colors py-1 border-b-2 border-transparent">Materi Interaktif</button>
+                <button onclick="switchTab('kuis')" id="nav-kuis" class="hover:text-sky-600 transition-colors py-1 border-b-2 border-transparent">Kuis Evaluasi</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8">
+        
+        <!-- ================= TAB 1: HOME (Sesuai Layout Gambar 1) ================= -->
+        <div id="tab-home" class="space-y-8 animate-fade-in">
+            
+            <!-- Judul Utama -->
+            <div class="text-center space-y-2 py-4">
+                <h1 class="brand-font text-sky-600 text-xl md:text-2xl font-bold tracking-wider uppercase">Modul Pembelajaran</h1>
+                <h2 class="brand-font text-slate-800 text-2xl md:text-3xl font-extrabold px-4">SIKLUS AIR DAN DAMPAKNYA BAGI KEHIDUPAN</h2>
+                <div class="w-24 h-1 bg-sky-500 mx-auto rounded-full mt-3"></div>
+            </div>
+
+            <!-- COVER CARD (Inspirasi Gambar 2 dengan Progress Ring Interaktif) -->
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100 max-w-md mx-auto transform hover:scale-[1.01] transition-transform duration-300">
+                <!-- Cover Header Art (Siklus Air SVG Illustration) -->
+                <div class="bg-gradient-to-b from-sky-400 via-sky-200 to-blue-50 p-6 relative h-64 flex flex-col justify-between overflow-hidden">
+                    
+                    <!-- Sun & Clouds Art -->
+                    <div class="absolute top-4 left-6 text-amber-400 animate-pulse">
+                        <i data-lucide="sun" class="w-12 h-12 fill-amber-300"></i>
+                    </div>
+                    <div class="absolute top-6 right-8 text-white opacity-90">
+                        <i data-lucide="cloud" class="w-16 h-10 fill-white"></i>
+                    </div>
+                    <div class="absolute top-12 right-16 text-white opacity-70">
+                        <i data-lucide="cloud-rain" class="w-12 h-8"></i>
+                    </div>
+
+                    <!-- Evaporation Arrows (Kondensasi/Evaporasi) -->
+                    <div class="absolute bottom-16 left-12 flex flex-col items-center text-sky-600 opacity-80 animate-bounce">
+                        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+                        <span class="text-[10px] font-bold uppercase">Evaporasi</span>
+                    </div>
+
+                    <!-- Water & Land Art at the bottom -->
+                    <div class="absolute bottom-0 inset-x-0 h-16 bg-blue-600 rounded-t-[50px] flex items-center justify-center">
+                        <span class="text-white text-xs font-semibold tracking-wider opacity-85">Siklus Hidrologi Bumi</span>
+                    </div>
+                    
+                    <!-- Decorative Hills -->
+                    <div class="absolute bottom-12 right-0 w-32 h-12 bg-emerald-500 rounded-tl-full opacity-90"></div>
+                    <div class="absolute bottom-12 right-12 w-24 h-8 bg-teal-600 rounded-tl-full opacity-80"></div>
+
+                    <!-- Metadata Header -->
+                    <div class="z-10 flex justify-between items-start w-full">
+                        <span class="bg-white/80 backdrop-blur-sm text-sky-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">SD/MI Kelas V</span>
+                        <div class="bg-white p-1 rounded-full shadow-sm">
+                            <!-- Logo Tut Wuri / Pendidikan (Represented as Icon) -->
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-sky-600"></i>
+                        </div>
+                    </div>
+
+                    <!-- Center Title of the Cover -->
+                    <div class="z-10 text-center mb-8">
+                        <h3 class="brand-font text-slate-800 font-extrabold text-lg leading-tight">Siklus Air & Dampak Kehidupan</h3>
+                        <p class="text-slate-600 text-xs font-medium">Modul Pembelajaran Sains Dasar</p>
+                    </div>
+                </div>
+
+                <!-- Cover Footer: Interactive Progress Ring (Sesuai visual 80% di gambar 1) -->
+                <div class="p-6 bg-white border-t border-slate-50 flex flex-col items-center space-y-4">
+                    <div class="relative flex items-center justify-center">
+                        <!-- Progress Circle Background -->
+                        <svg class="w-32 h-32 transform -rotate-90">
+                            <circle cx="64" cy="64" r="50" stroke="#f1f5f9" stroke-width="10" fill="transparent" />
+                            <circle id="progress-ring-circle" cx="64" cy="64" r="50" stroke="#0ea5e9" stroke-width="10" fill="transparent" 
+                                    stroke-dasharray="314.15" stroke-dashoffset="62.83" stroke-linecap="round" class="transition-all duration-700 ease-out" />
+                        </svg>
+                        <!-- Center Text -->
+                        <div class="absolute flex flex-col items-center">
+                            <span id="progress-percent" class="text-2xl font-bold text-slate-800">80%</span>
+                            <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Progres Belajar</span>
+                        </div>
+                    </div>
+                    <p class="text-center text-xs text-slate-500 max-w-[280px]">
+                        Selesaikan materi membaca dan kuis evaluasi untuk mencapai pemahaman <span class="font-semibold text-sky-600">100%</span>!
+                    </p>
+                    <button onclick="switchTab('materi')" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center space-x-2">
+                        <span>Mulai Belajar Sekarang</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KONTEN TEKS MODUL (Prakata & Deskripsi Pembelajaran) -->
+            <div class="bg-white rounded-2xl shadow-md p-6 md:p-8 space-y-8 border border-slate-100">
+                
+                <!-- 1. PRAKATA -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 text-sky-600 border-b border-slate-100 pb-3">
+                        <span class="brand-font text-xl font-bold">1.</span>
+                        <h3 class="brand-font text-lg font-bold uppercase tracking-wide">Prakata</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        Selamat datang dalam <strong>Modul Pembelajaran Interaktif Sains Dasar</strong>. Modul ini dirancang secara khusus untuk membantu siswa memahami fenomena alam yang sangat vital bagi kelangsungan makhluk hidup di Bumi, yaitu <span class="text-sky-600 font-semibold">Siklus Air (Siklus Hidrologi)</span>. Air merupakan sumber kehidupan utama; tanpa adanya sirkulasi air yang seimbang, ekosistem darat maupun perairan akan mengalami kelangkaan yang berdampak buruk bagi seluruh organisme.
+                    </p>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        Materi pembelajaran di dalam modul ini sangat cocok digunakan oleh siswa jenjang sekolah dasar maupun menengah, khususnya dalam kurikulum pembelajaran IPA. Melalui pendekatan visual yang interaktif, kami berharap siswa dapat mengidentifikasi setiap tahapan siklus air, mulai dari penguapan hingga penyerapan ke dalam tanah, serta menyadari betapa pentingnya menjaga kelestarian hutan dan kebersihan air demi kelangsungan hidup di masa depan.
+                    </p>
+                </div>
+
+                <!-- 2. DESKRIPSI PEMBELAJARAN -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 text-sky-600 border-b border-slate-100 pb-3">
+                        <span class="brand-font text-xl font-bold">2.</span>
+                        <h3 class="brand-font text-lg font-bold uppercase tracking-wide">Deskripsi Pembelajaran</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        Modul pembelajaran "Siklus Air dan Dampaknya bagi Kehidupan" ini menyajikan kombinasi materi teori yang mendalam serta simulasi visual interaktif. Fokus materi mencakup beberapa tahapan krusial hidrologi:
+                    </p>
+                    
+                    <!-- Grid Highlight Tahapan -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+                        <div class="bg-sky-50 p-4 rounded-xl border border-sky-100 space-y-1">
+                            <div class="flex items-center space-x-2 text-sky-700">
+                                <i data-lucide="cloud-sun" class="w-5 h-5"></i>
+                                <h4 class="font-bold text-xs uppercase">1. Evaporasi & Transpirasi</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-normal">Proses penguapan air dari permukaan bumi dan tumbuhan akibat panas matahari.</p>
+                        </div>
+                        <div class="bg-sky-50 p-4 rounded-xl border border-sky-100 space-y-1">
+                            <div class="flex items-center space-x-2 text-sky-700">
+                                <i data-lucide="cloud" class="w-5 h-5"></i>
+                                <h4 class="font-bold text-xs uppercase">2. Kondensasi & Presipitasi</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-normal">Pembentukan awan dingin hingga menjadi titik air hujan yang jatuh ke permukaan bumi.</p>
+                        </div>
+                        <div class="bg-sky-50 p-4 rounded-xl border border-sky-100 space-y-1">
+                            <div class="flex items-center space-x-2 text-sky-700">
+                                <i data-lucide="droplet" class="w-5 h-5"></i>
+                                <h4 class="font-bold text-xs uppercase">3. Infiltrasi & Aliran</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-normal">Penyerapan air hujan ke dalam pori-pori tanah membentuk cadangan air tanah bersih.</p>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        Selain memahami proses alamiah tersebut, modul ini juga menekankan aspek penting mengenai bagaimana aktivitas manusia sehari-hari (seperti penebangan liar, pembangunan semen jalanan, dan pencemaran sungai) dapat merusak kestabilan siklus air, sehingga menimbulkan bencana kekeringan, tanah longsor, dan banjir. Di bagian akhir, disediakan kuis evaluasi cepat untuk mengukur tingkat kepahaman siswa setelah mempelajari modul ini.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= TAB 2: MATERI INTERAKTIF ================= -->
+        <div id="tab-materi" class="hidden space-y-8 animate-fade-in">
+            <div class="text-center space-y-2">
+                <h2 class="brand-font text-slate-800 text-2xl font-bold">Materi & Simulasi Siklus Air</h2>
+                <p class="text-slate-500 text-sm">Klik setiap tahapan di bawah ini untuk melihat simulasi dan penjelasan lengkapnya.</p>
+            </div>
+
+            <!-- Interactive Diagram Box -->
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 space-y-6">
+                <!-- Visual Interactive Area -->
+                <div class="bg-gradient-to-b from-sky-300 via-sky-100 to-emerald-100 rounded-xl p-4 relative h-80 overflow-hidden border border-slate-200">
+                    
+                    <!-- Sun Element -->
+                    <div class="absolute top-4 left-6 text-amber-500 animate-pulse cursor-pointer flex flex-col items-center" onclick="showMateriDetail('evaporasi')">
+                        <i data-lucide="sun" class="w-16 h-16 fill-amber-300"></i>
+                        <span class="bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full mt-1 shadow">Matahari</span>
+                    </div>
+
+                    <!-- Cloud Element -->
+                    <div class="absolute top-8 right-1/4 text-slate-600 cursor-pointer flex flex-col items-center" onclick="showMateriDetail('kondensasi')">
+                        <i data-lucide="cloud" class="w-20 h-12 fill-white text-slate-200"></i>
+                        <span class="bg-sky-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full mt-1 shadow">Kondensasi (Awan)</span>
+                    </div>
+
+                    <!-- Rain Element -->
+                    <div class="absolute top-16 right-10 text-sky-600 cursor-pointer flex flex-col items-center" onclick="showMateriDetail('presipitasi')">
+                        <i data-lucide="cloud-rain" class="w-16 h-12"></i>
+                        <span class="bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full mt-1 shadow">Hujan</span>
+                    </div>
+
+                    <!-- Infiltration Element -->
+                    <div class="absolute bottom-4 right-1/3 text-emerald-800 cursor-pointer flex flex-col items-center" onclick="showMateriDetail('infiltrasi')">
+                        <i data-lucide="arrow-down-to-line" class="w-8 h-8 animate-bounce"></i>
+                        <span class="bg-emerald-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full mt-1 shadow">Infiltrasi (Penyerapan)</span>
+                    </div>
+
+                    <!-- Sea / Surface Water -->
+                    <div class="absolute bottom-0 left-0 w-1/2 h-16 bg-sky-500 rounded-tr-full cursor-pointer flex items-center justify-center border-t-2 border-sky-300" onclick="showMateriDetail('evaporasi')">
+                        <span class="text-white text-xs font-bold bg-sky-700 px-2 py-0.5 rounded-md">Laut / Air Permukaan</span>
+                    </div>
+
+                    <!-- Human & Tree Impact Zone -->
+                    <div class="absolute bottom-0 right-0 w-1/2 h-16 bg-emerald-600 rounded-tl-full cursor-pointer flex items-center justify-center border-t-2 border-emerald-400" onclick="showMateriDetail('dampak')">
+                        <span class="text-white text-xs font-bold bg-emerald-800 px-2 py-0.5 rounded-md">Dampak Manusia & Hutan</span>
+                    </div>
+
+                    <!-- Guidance overlay -->
+                    <div class="absolute inset-x-0 bottom-16 text-center">
+                        <p class="text-slate-700 text-xs font-semibold bg-white/60 backdrop-blur-sm inline-block px-3 py-1 rounded-full">
+                            💡 Klik tombol-tombol berlabel di atas untuk mempelajari tiap bagian!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Detail Panel (Dynamic Content) -->
+                <div id="materi-detail-panel" class="bg-sky-50 p-6 rounded-xl border border-sky-100 min-h-[150px] flex flex-col justify-center">
+                    <div class="text-center text-slate-500 space-y-2">
+                        <i data-lucide="mouse-pointer" class="w-8 h-8 mx-auto text-sky-400"></i>
+                        <p class="font-semibold text-sm">Silakan pilih salah satu tahapan siklus air di atas untuk membaca penjelasan detilnya.</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4">
+                    <button onclick="switchTab('home')" class="text-slate-500 hover:text-slate-700 text-sm font-semibold flex items-center space-x-1">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Kembali ke Beranda</span>
+                    </button>
+                    <button onclick="switchTab('kuis')" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition-all flex items-center space-x-2">
+                        <span>Lanjut ke Kuis</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TAB 3: KUIS EVALUASI ================= -->
+        <div id="tab-kuis" class="hidden space-y-8 animate-fade-in">
+            <div class="text-center space-y-2">
+                <h2 class="brand-font text-slate-800 text-2xl font-bold">Kuis Pemahaman Siklus Air</h2>
+                <p class="text-slate-500 text-sm">Jawablah pertanyaan berikut dengan benar untuk meningkatkan progres belajar Anda.</p>
+            </div>
+
+            <!-- Quiz Card -->
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-slate-100 space-y-6">
+                
+                <!-- Score Indicator -->
+                <div class="flex justify-between items-center bg-slate-50 px-4 py-2 rounded-xl">
+                    <span class="text-xs text-slate-500 font-semibold uppercase">Pertanyaan <span id="current-question-num">1</span> dari 4</span>
+                    <span class="text-xs bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full font-bold">Skor: <span id="current-score">0</span></span>
+                </div>
+
+                <!-- Question Area -->
+                <div class="space-y-4">
+                    <h3 id="question-text" class="text-base md:text-lg font-bold text-slate-800 leading-snug">
+                        Apa istilah ilmiah untuk penguapan air laut atau air permukaan bumi yang dipanaskan oleh energi matahari?
+                    </h3>
+
+                    <!-- Choices (A, B, C, D) -->
+                    <div class="grid grid-cols-1 gap-3" id="choices-container">
+                        <!-- Choices will be rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Navigation Quiz Buttons -->
+                <div class="flex justify-between items-center border-t border-slate-100 pt-4">
+                    <button id="btn-quiz-back" onclick="switchTab('materi')" class="text-slate-500 hover:text-slate-700 text-sm font-semibold flex items-center space-x-1">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>Pelajari Materi Lagi</span>
+                    </button>
+                    <button id="btn-quiz-next" disabled onclick="nextQuestion()" class="bg-slate-300 text-slate-500 cursor-not-allowed font-semibold py-2 px-5 rounded-lg text-sm transition-all flex items-center space-x-2">
+                        <span>Lanjut</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Custom Alert Modal (Success/Wrong feedback) -->
+            <div id="quiz-feedback" class="hidden p-4 rounded-xl text-center font-semibold text-sm transition-all"></div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER (Sesuai Gambar Referensi) -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-5xl mx-auto px-4 text-center space-y-1">
+            <p class="text-slate-500 text-xs md:text-sm">
+                &copy; 2026 Universitas Negeri Semarang. Hak Cipta Dilindungi.
+            </p>
+            <p class="text-[10px] text-slate-400">
+                Media Pembelajaran IPA Interaktif - Dirancang untuk Pembelajaran Efektif & Menyenangkan.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Application State
+        let currentProgress = 80; // Starting progress matched with original reference
+        let activeTab = 'home';
+        
+        // Quiz State
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswerIndex = null;
+        let answered = false;
+
+        const quizData = [
+            {
+                question: "1. Apa istilah ilmiah untuk penguapan air laut atau air permukaan bumi yang dipanaskan oleh energi matahari?",
+                choices: ["Kondensasi", "Evaporasi", "Presipitasi", "Infiltrasi"],
+                correct: 1,
+                hint: "Proses ini merubah air berwujud cair menjadi gas (uap air) yang naik ke atmosfer."
+            },
+            {
+                question: "2. Ketika uap air mendingin di atmosfer tinggi, ia berubah menjadi tetesan air kecil yang membentuk awan. Apa nama proses ini?",
+                choices: ["Transpirasi", "Sublimasi", "Kondensasi", "Evaporasi"],
+                correct: 2,
+                hint: "Proses pengembunan saat gas berubah kembali menjadi titik-titik air berwujud cair."
+            },
+            {
+                question: "3. Apa dampak negatif yang paling langsung dirasakan jika daerah hutan di pegunungan banyak yang ditebang liar?",
+                choices: [
+                    "Kandungan air tanah meningkat pesat",
+                    "Siklus penguapan terhenti sepenuhnya",
+                    "Tanah tidak mampu menahan air sehingga memicu banjir bandang dan longsor",
+                    "Curah hujan di daerah perkotaan menjadi sangat deras"
+                ],
+                correct: 2,
+                hint: "Akar pohon berfungsi mencengkram tanah dan memfasilitasi penyerapan air (infiltrasi)."
+            },
+            {
+                question: "4. Manakah perilaku sehari-hari berikut yang mendukung kelestarian siklus air bersih?",
+                choices: [
+                    "Membiarkan keran air mengalir deras saat menyikat gigi",
+                    "Memperbanyak semen dan aspal di seluruh halaman rumah tanpa sisa tanah",
+                    "Membuang limbah minyak goreng atau detergen langsung ke parit atau sungai",
+                    "Membuat lubang biopori dan menanam pohon di sekitar lingkungan rumah"
+                ],
+                correct: 3,
+                hint: "Lubang biopori membantu resapan air hujan masuk ke dalam tanah secara optimal."
+            }
+        ];
+
+        // Tab Switcher
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.getElementById('tab-home').classList.add('hidden');
+            document.getElementById('tab-materi').classList.add('hidden');
+            document.getElementById('tab-kuis').classList.add('hidden');
+
+            // Remove active classes from navigation
+            document.getElementById('nav-home').className = "hover:text-sky-600 transition-colors py-1 border-b-2 border-transparent text-slate-600";
+            document.getElementById('nav-materi').className = "hover:text-sky-600 transition-colors py-1 border-b-2 border-transparent text-slate-600";
+            document.getElementById('nav-kuis').className = "hover:text-sky-600 transition-colors py-1 border-b-2 border-transparent text-slate-600";
+
+            // Show selected tab
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            document.getElementById('nav-' + tabId).className = "hover:text-sky-600 transition-colors py-1 border-b-2 border-sky-600 text-sky-600 font-bold";
+            
+            activeTab = tabId;
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (tabId === 'kuis') {
+                loadQuizQuestion();
+            }
+        }
+
+        // Update Progress Indicator Circle
+        function updateProgress(value) {
+            currentProgress = Math.min(100, Math.max(0, value));
+            
+            // Render text
+            document.getElementById('progress-percent').innerText = currentProgress + "%";
+            
+            // Calculate SVG Stroke Offset (R=50, Circumference = 2 * PI * 50 = ~314.15)
+            const circle = document.getElementById('progress-ring-circle');
+            const circumference = 314.15;
+            const offset = circumference - (currentProgress / 100) * circumference;
+            circle.setAttribute('stroke-dashoffset', offset);
+        }
+
+        // Initialize progress on load (start at 80% to match user's upload)
+        window.onload = function() {
+            updateProgress(80);
+        };
+
+        // Detailed Content for Interactive Simulator (Materi Tab)
+        const materiDetails = {
+            evaporasi: `
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2 text-sky-600">
+                        <i data-lucide="sun" class="w-6 h-6 text-amber-500 fill-amber-300"></i>
+                        <h4 class="font-bold text-base uppercase">Tahap 1: Evaporasi & Transpirasi</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                        <strong>Evaporasi</strong> terjadi ketika air laut, sungai, danau, dan waduk terkena sinar panas matahari sehingga berubah menjadi uap air dan naik menuju lapisan atmosfer bumi.
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                        Sedangkan <strong>Transpirasi</strong> adalah proses penguapan serupa yang dialami oleh makhluk hidup tanaman/tumbuhan melalui stomata daunnya.
+                    </p>
+                    <div class="bg-amber-50 p-3 rounded-lg border border-amber-200 text-xs text-amber-800">
+                        💡 <strong>Fakta Unik:</strong> Hampir 90% kelembaban udara berasal dari penguapan badan air laut/samudra luas!
+                    </div>
+                </div>
+            `,
+            kondensasi: `
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2 text-sky-600">
+                        <i data-lucide="cloud" class="w-6 h-6 text-sky-500"></i>
+                        <h4 class="font-bold text-base uppercase">Tahap 2: Kondensasi (Pengembunan)</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                        Saat uap air membubung tinggi ke atmosfer, suhu udara sekitar akan mendingin drastis. Uap air yang dingin ini kemudian mengembun dan berkumpul kembali menjadi titik-titik air berwujud cair. 
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                        Kumpulan titik air yang sangat padat dan melimpah inilah yang kita saksikan di langit sebagai <strong>Awan Putih atau Mendung</strong>.
+                    </p>
+                </div>
+            `,
+            presipitasi: `
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2 text-sky-600">
+                        <i data-lucide="cloud-rain" class="w-6 h-6 text-blue-500"></i>
+                        <h4 class="font-bold text-base uppercase">Tahap 3: Presipitasi (Hujan)</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                        Awan yang terus bergerak terbawa angin akan semakin berat menampung air. Ketika kandungan air di awan tersebut sudah jenuh dan tidak dapat menopang bobotnya lagi, titik-titik air tersebut akan jatuh kembali ke permukaan bumi dalam bentuk <strong>Hujan</strong> (atau Salju di wilayah subtropis).
+                    </p>
+                </div>
+            `,
+            infiltrasi: `
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2 text-sky-600">
+                        <i data-lucide="droplet" class="w-6 h-6 text-emerald-600"></i>
+                        <h4 class="font-bold text-base uppercase">Tahap 4: Infiltrasi (Penyerapan Tanah)</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                        Air hujan yang membasahi daratan sebagian mengalir di atas permukaan menuju danau atau laut kembali. Namun, sebagian besar air yang mendarat di tanah hijau atau hutan akan terserap ke bawah tanah melalui pori-pori tanah maupun akar pohon. Proses ini dinamakan <strong>Infiltrasi</strong>.
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                        Infiltrasi sangat penting karena menyuplai air tanah (akuifer) yang bersih, jernih, dan menyuburkan tanaman di sekitarnya.
+                    </p>
+                </div>
+            `,
+            dampak: `
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2 text-rose-600">
+                        <i data-lucide="alert-triangle" class="w-6 h-6 text-rose-500"></i>
+                        <h4 class="font-bold text-base uppercase text-rose-700">Dampak Manusia Terhadap Siklus Air</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                        Aktivitas manusia sangat mempengaruhi jalannya siklus air. Jika pepohonan di lereng gunung digunduli, air hujan tidak dapat terserap ke dalam tanah (infiltrasi gagal), yang mengakibatkan air meluncur bebas membawa material lumpur yang memicu <strong>Longsor dan Banjir Bandang</strong>.
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                        Selain itu, pembangunan perumahan dengan aspal tanpa menyisakan ruang terbuka hijau menghalangi proses air meresap kembali, memicu kekeringan sumur di musim kemarau.
+                    </p>
+                </div>
+            `
+        };
+
+        function showMateriDetail(key) {
+            const container = document.getElementById('materi-detail-panel');
+            container.innerHTML = materiDetails[key];
+            // Re-render lucide icons inside newly injected html
+            lucide.createIcons();
+            
+            // Dynamic subtle progress bonus when exploring material
+            if (currentProgress < 90) {
+                updateProgress(currentProgress + 2);
+            }
+        }
+
+        // Quiz Logic
+        function loadQuizQuestion() {
+            answered = false;
+            selectedAnswerIndex = null;
+            document.getElementById('btn-quiz-next').disabled = true;
+            document.getElementById('btn-quiz-next').className = "bg-slate-300 text-slate-500 cursor-not-allowed font-semibold py-2 px-5 rounded-lg text-sm transition-all flex items-center space-x-2";
+            
+            // Reset feedback banner
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.className = "hidden";
+            feedback.innerHTML = "";
+
+            const q = quizData[currentQuestionIndex];
+            document.getElementById('current-question-num').innerText = currentQuestionIndex + 1;
+            document.getElementById('question-text').innerText = q.question;
+            document.getElementById('current-score').innerText = score;
+
+            // Render choices
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            
+            q.choices.forEach((choice, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-sky-50 hover:border-sky-300 transition-all text-sm font-medium flex items-center space-x-3";
+                btn.onclick = () => selectChoice(index);
+                btn.id = `choice-${index}`;
+                
+                const badge = document.createElement('span');
+                badge.className = "w-6 h-6 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 text-xs font-bold";
+                badge.innerText = String.fromCharCode(65 + index); // A, B, C, D
+                
+                const text = document.createElement('span');
+                text.innerText = choice;
+                
+                btn.appendChild(badge);
+                btn.appendChild(text);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectChoice(index) {
+            if (answered) return; // Cannot change answer after submission
+            
+            selectedAnswerIndex = index;
+            
+            // Clear prior selected styling
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`choice-${i}`);
+                if (btn) {
+                    btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-sky-50 hover:border-sky-300 transition-all text-sm font-medium flex items-center space-x-3";
+                    btn.children[0].className = "w-6 h-6 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 text-xs font-bold";
+                }
+            }
+
+            // Apply selected styling to current click
+            const selectedBtn = document.getElementById(`choice-${index}`);
+            selectedBtn.className = "w-full text-left p-4 rounded-xl border-2 border-sky-500 bg-sky-50 text-sky-950 font-semibold transition-all text-sm flex items-center space-x-3";
+            selectedBtn.children[0].className = "w-6 h-6 flex items-center justify-center rounded-full bg-sky-500 text-white text-xs font-bold";
+
+            // Enable submit / next button
+            const nextBtn = document.getElementById('btn-quiz-next');
+            nextBtn.disabled = false;
+            nextBtn.className = "bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition-all flex items-center space-x-2 shadow-md cursor-pointer";
+        }
+
+        function nextQuestion() {
+            const q = quizData[currentQuestionIndex];
+            
+            if (!answered) {
+                // Submit logic: check answer
+                answered = true;
+                
+                const isCorrect = (selectedAnswerIndex === q.correct);
+                const feedback = document.getElementById('quiz-feedback');
+                feedback.classList.remove('hidden');
+
+                if (isCorrect) {
+                    score += 25; // Each question valued at 25 points
+                    feedback.className = "p-4 rounded-xl text-center font-semibold text-sm bg-emerald-50 border border-emerald-200 text-emerald-800 animate-pulse";
+                    feedback.innerHTML = "🎉 Jawaban Anda Benar! Pemahaman luar biasa.";
+                    
+                    // Show correct option styling
+                    const correctBtn = document.getElementById(`choice-${q.correct}`);
+                    correctBtn.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-bold transition-all text-sm flex items-center space-x-3";
+                    correctBtn.children[0].className = "w-6 h-6 flex items-center justify-center rounded-full bg-emerald-500 text-white text-xs font-bold";
+
+                    // Update Progress bar based on performance
+                    updateProgress(80 + Math.floor(score * 0.2)); // Progress increases up to 100%
+                } else {
+                    feedback.className = "p-4 rounded-xl text-center font-semibold text-sm bg-rose-50 border border-rose-200 text-rose-800";
+                    feedback.innerHTML = `❌ Jawaban kurang tepat. Petunjuk: ${q.hint}`;
+                    
+                    // Style incorrect choice in red
+                    const wrongBtn = document.getElementById(`choice-${selectedAnswerIndex}`);
+                    wrongBtn.className = "w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950 font-medium transition-all text-sm flex items-center space-x-3";
+                    wrongBtn.children[0].className = "w-6 h-6 flex items-center justify-center rounded-full bg-rose-500 text-white text-xs font-bold";
+
+                    // Reveal the right answer in green
+                    const correctBtn = document.getElementById(`choice-${q.correct}`);
+                    correctBtn.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-bold transition-all text-sm flex items-center space-x-3";
+                    correctBtn.children[0].className = "w-6 h-6 flex items-center justify-center rounded-full bg-emerald-500 text-white text-xs font-bold";
+                }
+
+                // Change text of Next button to indicate continuing
+                document.getElementById('btn-quiz-next').innerHTML = `
+                    <span>${currentQuestionIndex === quizData.length - 1 ? 'Selesai Kuis' : 'Berikutnya'}</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                `;
+                lucide.createIcons();
+            } else {
+                // Next question navigation
+                if (currentQuestionIndex < quizData.length - 1) {
+                    currentQuestionIndex++;
+                    loadQuizQuestion();
+                    document.getElementById('btn-quiz-next').innerHTML = `
+                        <span>Lanjut</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    `;
+                    lucide.createIcons();
+                } else {
+                    // Quiz End
+                    showQuizSummary();
+                }
+            }
+        }
+
+        function showQuizSummary() {
+            const container = document.getElementById('tab-kuis');
+            container.innerHTML = `
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center space-y-6 max-w-md mx-auto">
+                    <div class="w-20 h-20 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
+                        <i data-lucide="trophy" class="w-10 h-10"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="brand-font text-2xl font-bold text-slate-800">Kuis Evaluasi Selesai!</h3>
+                        <p class="text-sm text-slate-500">Terima kasih telah berpartisipasi menguji pemahaman Anda.</p>
+                    </div>
+
+                    <!-- Score display board -->
+                    <div class="bg-sky-50 rounded-2xl p-6 border border-sky-100 space-y-2">
+                        <span class="text-xs text-sky-800 uppercase font-bold tracking-wider">Skor Akhir Anda</span>
+                        <div class="text-5xl font-extrabold text-sky-600">${score} / 100</div>
+                        <p class="text-xs text-slate-600 font-medium">
+                            ${score >= 75 ? "Hebat sekali! Anda telah menguasai konsep Siklus Air dengan matang." : "Coba baca materi interaktif kembali untuk meningkatkan pemahaman Anda!"}
+                        </p>
+                    </div>
+
+                    <div class="space-y-2 pt-2">
+                        <button onclick="location.reload()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition-all duration-200 shadow-md">
+                            Mulai Modul Kembali
+                        </button>
+                        <button onclick="switchTab('home')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 px-4 rounded-xl text-sm transition-all duration-200">
+                            Kembali ke Beranda Utama
+                        </button>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
